@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Telemedicina Rural - Vista Previa</title>
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: #f3f4f6;
+        }
+        
+        .phone-frame {
+            max-width: 375px;
+            margin: 20px auto;
+            background: white;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+            border: 12px solid #1f2937;
+        }
+        
+        .header {
+            background: #2563eb;
+            color: white;
+            padding: 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .back-button {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+            padding: 4px;
+        }
+        
+        .header-title {
+            font-size: 18px;
+            font-weight: bold;
+        }
+        
+        .screen {
+            min-height: 600px;
+            background: white;
+        }
+        
+        .home-screen {
+            padding: 24px;
+        }
+        
+        .welcome-text {
+            font-size: 24px;
+            font-weight: bold;
+            color: #1f2937;
+            margin-bottom: 8px;
+        }
+        
+        .subtitle {
+            color: #6b7280;
+            margin-bottom: 32px;
+        }
+        
+        .menu-button {
+            background: white;
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 16px;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+        
+        .menu-button:hover {
+            border-color: #2563eb;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.1);
+        }
+        
+        .menu-icon {
+            width: 48px;
+            height: 48px;
+            background: #dbeafe;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+        
+        .menu-content {
+            flex: 1;
+        }
+        
+        .menu-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #1f2937;
+            margin-bottom: 4px;
+        }
+        
+        .menu-description {
+            font-size: 14px;
+            color: #6b7280;
+        }
+        
+        .form-screen {
+            padding: 24px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            color: #374151;
+            margin-bottom: 8px;
+        }
+        
+        .input, .select, .textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.2s;
+        }
+        
+        .input:focus, .select:focus, .textarea:focus {
+            outline: none;
+            border-color: #2563eb;
+        }
+        
+        .textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+        
+        .primary-button {
+            width: 100%;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 16px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        
+        .primary-button:hover {
+            background: #1d4ed8;
+        }
+        
+        .cita-card {
+            background: white;
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 12px;
+        }
+        
+        .cita-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 12px;
+        }
+        
+        .cita-paciente {
+            font-size: 16px;
+            font-weight: 600;
+            color: #1f2937;
+        }
+        
+        .badge {
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        
+        .badge-pendiente {
+            background: #fef3c7;
+            color: #92400e;
+        }
+        
+        .badge-confirmada {
+            background: #d1fae5;
+            color: #065f46;
+        }
+        
+        .cita-info {
+            font-size: 14px;
+            color: #6b7280;
+            margin-bottom: 4px;
+        }
+        
+        .sync-screen {
+            padding: 24px;
+            text-align: center;
+        }
+        
+        .sync-icon {
+            width: 80px;
+            height: 80px;
+            background: #dbeafe;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            margin: 40px auto;
+        }
+        
+        .sync-status {
+            font-size: 18px;
+            font-weight: 600;
+            color: #1f2937;
+            margin-bottom: 8px;
+        }
+        
+        .sync-description {
+            color: #6b7280;
+            margin-bottom: 32px;
+        }
+        
+        .info-box {
+            background: #f3f4f6;
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 24px;
+            text-align: left;
+        }
+        
+        .info-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+        
+        .info-label {
+            color: #6b7280;
+        }
+        
+        .info-value {
+            font-weight: 600;
+            color: #1f2937;
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState } = React;
+
+        function App() {
+            const [currentScreen, setCurrentScreen] = useState('Home');
+
+            const renderHeader = () => {
+                const titles = {
+                    'Home': 'Telemedicina Rural',
+                    'AgendarCita': 'Agendar Cita',
+                    'ListaCitas': 'Mis Citas',
+                    'Sincronizar': 'Sincronizar'
+                };
+
+                return (
+                    <div className="header">
+                        {currentScreen !== 'Home' && (
+                            <button className="back-button" onClick={() => setCurrentScreen('Home')}>
+                                ←
+                            </button>
+                        )}
+                        <div className="header-title">{titles[currentScreen]}</div>
+                    </div>
+                );
+            };
+
+            const HomeScreen = () => (
+                <div className="home-screen">
+                    <div className="welcome-text">Bienvenido</div>
+                    <div className="subtitle">Sistema de Telemedicina Rural</div>
+
+                    <button className="menu-button" onClick={() => setCurrentScreen('AgendarCita')}>
+                        <div className="menu-icon">📅</div>
+                        <div className="menu-content">
+                            <div className="menu-title">Agendar Cita</div>
+                            <div className="menu-description">Solicita una nueva consulta médica</div>
+                        </div>
+                    </button>
+
+                    <button className="menu-button" onClick={() => setCurrentScreen('ListaCitas')}>
+                        <div className="menu-icon">📋</div>
+                        <div className="menu-content">
+                            <div className="menu-title">Mis Citas</div>
+                            <div className="menu-description">Ver citas programadas</div>
+                        </div>
+                    </button>
+
+                    <button className="menu-button" onClick={() => setCurrentScreen('Sincronizar')}>
+                        <div className="menu-icon">🔄</div>
+                        <div className="menu-content">
+                            <div className="menu-title">Sincronizar</div>
+                            <div className="menu-description">Sincronizar datos con el servidor</div>
+                        </div>
+                    </button>
+                </div>
+            );
+
+            const AgendarCitaScreen = () => (
+                <div className="form-screen">
+                    <div className="form-group">
+                        <label className="label">Nombre del Paciente</label>
+                        <input type="text" className="input" placeholder="Ingrese el nombre completo" />
+                    </div>
+
+                    <div className="form-group">
+                        <label className="label">Fecha de la Cita</label>
+                        <input type="date" className="input" />
+                    </div>
+
+                    <div className="form-group">
+                        <label className="label">Hora</label>
+                        <input type="time" className="input" />
+                    </div>
+
+                    <div className="form-group">
+                        <label className="label">Tipo de Consulta</label>
+                        <select className="select">
+                            <option>Seleccione una opción</option>
+                            <option>Consulta General</option>
+                            <option>Pediatría</option>
+                            <option>Medicina Interna</option>
+                            <option>Emergencia</option>
+                        </select>
+                    </div>
+
+                    <div className="form-group">
+                        <label className="label">Motivo de Consulta</label>
+                        <textarea className="textarea" placeholder="Describa brevemente el motivo de la consulta"></textarea>
+                    </div>
+
+                    <button className="primary-button">Agendar Cita</button>
+                </div>
+            );
+
+            const ListaCitasScreen = () => (
+                <div className="form-screen">
+                    <div className="cita-card">
+                        <div className="cita-header">
+                            <div className="cita-paciente">María González</div>
+                            <span className="badge badge-confirmada">Confirmada</span>
+                        </div>
+                        <div className="cita-info">📅 15 de Noviembre, 2025</div>
+                        <div className="cita-info">🕐 10:00 AM</div>
+                        <div className="cita-info">🏥 Consulta General</div>
+                    </div>
+
+                    <div className="cita-card">
+                        <div className="cita-header">
+                            <div className="cita-paciente">Juan Pérez</div>
+                            <span className="badge badge-pendiente">Pendiente</span>
+                        </div>
+                        <div className="cita-info">📅 18 de Noviembre, 2025</div>
+                        <div className="cita-info">🕐 2:30 PM</div>
+                        <div className="cita-info">🏥 Pediatría</div>
+                    </div>
+
+                    <div className="cita-card">
+                        <div className="cita-header">
+                            <div className="cita-paciente">Ana Rodríguez</div>
+                            <span className="badge badge-confirmada">Confirmada</span>
+                        </div>
+                        <div className="cita-info">📅 20 de Noviembre, 2025</div>
+                        <div className="cita-info">🕐 11:00 AM</div>
+                        <div className="cita-info">🏥 Medicina Interna</div>
+                    </div>
+                </div>
+            );
+
+            const SincronizarScreen = () => (
+                <div className="sync-screen">
+                    <div className="sync-icon">🔄</div>
+                    <div className="sync-status">Sistema Sincronizado</div>
+                    <div className="sync-description">Última sincronización: Hoy, 10:30 AM</div>
+
+                    <div className="info-box">
+                        <div className="info-item">
+                            <span className="info-label">Citas pendientes de envío:</span>
+                            <span className="info-value">0</span>
+                        </div>
+                        <div className="info-item">
+                            <span className="info-label">Citas sincronizadas:</span>
+                            <span className="info-value">12</span>
+                        </div>
+                        <div className="info-item">
+                            <span className="info-label">Estado de conexión:</span>
+                            <span className="info-value" style={{color: '#059669'}}>● En línea</span>
+                        </div>
+                    </div>
+
+                    <button className="primary-button">Sincronizar Ahora</button>
+                </div>
+            );
+
+            const screens = {
+                'Home': <HomeScreen />,
+                'AgendarCita': <AgendarCitaScreen />,
+                'ListaCitas': <ListaCitasScreen />,
+                'Sincronizar': <SincronizarScreen />
+            };
+
+            return (
+                <div className="phone-frame">
+                    {renderHeader()}
+                    <div className="screen">
+                        {screens[currentScreen]}
+                    </div>
+                </div>
+            );
+        }
+
+        ReactDOM.render(<App />, document.getElementById('root'));
+    </script>
+</body>
+</html>
